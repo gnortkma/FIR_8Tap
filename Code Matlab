@@ -1,0 +1,74 @@
+
+clc;
+clear;
+close all;
+
+%% 1. Khai bao he so FIR Q15
+h_q15 = [4096 4096 4096 4096 4096 4096 4096 4096];
+
+% Chuyen he so Q15 sang gia tri thuc
+h = h_q15 / 32768;
+
+%% 2. Khai bao tin hieu dau vao
+x = [1000 1000 1000 1000 1000 1000 1000 1000 ...
+    -2000 -2000 -2000 -2000 0 0 0 0];
+
+N = length(x);
+
+%% 3. Khoi tao duong tre
+delay = zeros(1, 8);
+
+% Mang luu ket qua
+y = zeros(1, N);
+
+%% 4. Tinh toan bo loc FIR
+for n = 1:N
+
+    % Dich cac mau trong thanh ghi tre
+    for i = 8:-1:2
+        delay(i) = delay(i-1);
+    end
+
+    % Nap mau dau vao moi
+    delay(1) = x(n);
+
+    % Tinh tong tich chap voi he so Q15
+    acc = int64(0);
+
+    for i = 1:8
+        acc = acc + int64(h_q15(i)) * int64(delay(i));
+    end
+
+    % Chuyen ket qua ve dinh dang Q15
+    result = floor(double(acc) / 32768);
+
+    % Bao hoa ket qua 16 bit co dau
+    result = max(-32768, min(32767, result));
+
+    y(n) = result;
+end
+
+%% 5. Hien thi ket qua
+fprintf(' n\t x[n]\t y[n]\n');
+fprintf('-------------------------\n');
+
+for n = 1:N
+    fprintf('%2d\t%5d\t%5d\n', n-1, x(n), y(n));
+end
+
+%% 6. Ve tin hieu vao va ra
+figure;
+
+subplot(2,1,1);
+stem(0:N-1, x, 'filled');
+title('Tin hieu dau vao x[n]');
+xlabel('n');
+ylabel('Bien do');
+grid on;
+
+subplot(2,1,2);
+stem(0:N-1, y, 'filled');
+title('Tin hieu dau ra y[n]');
+xlabel('n');
+ylabel('Bien do');
+grid on;
