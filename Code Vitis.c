@@ -21,6 +21,14 @@
 #define REG_DATA_IN 0x08
 #define REG_RESULT  0x0C
 #define REG_COEF0   0x10
+#define REG_COEF1   0x14
+#define REG_COEF2   0x18
+#define REG_COEF3   0x1C
+#define REG_COEF4   0x20
+#define REG_COEF5   0x24
+#define REG_COEF6   0x28
+#define REG_COEF7   0x3C
+
 
 /* He so Q15: 4096 = 0.125 -> bo loc trung binh cong 8 mau */
 short h[8] = {4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096};
